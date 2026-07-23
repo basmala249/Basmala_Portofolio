@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basmala Ahmed Ali — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f5f0;
+    --ink:#14181c;
+    --muted:#5c6570;
+    --line:#dfdad0;
+    --accent:#b5792e;
+    --pass:#3c6e52;
+    --card:#ffffff;
+    --maxw:960px;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Inter', sans-serif; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:500; letter-spacing:-0.01em; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+
+  nav{
+    position:sticky; top:0; z-index:10;
+    background:rgba(247,245,240,0.88); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; padding:18px 24px; }
+  .logo{ font-family:'Fraunces', serif; font-size:1.05rem; }
+  .navlinks{ display:flex; gap:26px; font-size:0.86rem; color:var(--muted); }
+  .navlinks a:hover{ color:var(--ink); }
+
+  header.hero{ padding:110px 0 90px; }
+  .status-line{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace; font-size:0.78rem;
+    color:var(--pass); background:#eef4ef; border:1px solid #d3e3d7;
+    padding:6px 12px; border-radius:100px; margin-bottom:24px;
+  }
+  .status-line::before{ content:"●"; font-size:0.6rem; }
+  .hero h1{ font-size:clamp(2.2rem, 5.5vw, 3.6rem); line-height:1.08; max-width:16ch; }
+  .hero .role{ margin-top:16px; font-size:1.05rem; color:var(--accent); font-weight:600; }
+  .hero p{ margin-top:18px; max-width:56ch; color:var(--muted); font-size:1.05rem; }
+  .hero .cta{ margin-top:32px; display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-block; padding:12px 24px; border-radius:2px;
+    font-size:0.9rem; border:1px solid var(--ink); transition:all .2s ease;
+  }
+  .btn.primary{ background:var(--ink); color:var(--bg); }
+  .btn.primary:hover{ background:var(--accent); border-color:var(--accent); }
+  .btn.ghost:hover{ background:var(--ink); color:var(--bg); }
+
+  .section{ padding:80px 0; border-top:1px solid var(--line); }
+  .section-head{ margin-bottom:44px; }
+  .eyebrow{ font-family:'JetBrains Mono', monospace; font-size:0.75rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+  .section-head h2{ font-size:clamp(1.5rem, 3vw, 2.1rem); }
+
+  /* ABOUT */
+  .about-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:56px; align-items:start; }
+  .about-grid p{ color:var(--muted); margin-bottom:14px; }
+  .info-card{ background:var(--card); border:1px solid var(--line); border-radius:6px; padding:22px 24px; }
+  .info-card h3{ font-size:1rem; margin-bottom:10px; }
+  .info-card .row{ display:flex; justify-content:space-between; font-size:0.88rem; padding:7px 0; border-bottom:1px solid var(--line); color:var(--muted); }
+  .info-card .row:last-child{ border-bottom:none; }
+  .info-card .row span:last-child{ color:var(--ink); font-weight:500; }
+
+  /* EXPERIENCE - git log style */
+  .timeline{ position:relative; padding-left:26px; }
+  .timeline::before{ content:""; position:absolute; left:6px; top:6px; bottom:6px; width:1px; background:var(--line); }
+  .t-item{ position:relative; padding-bottom:34px; }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-item::before{
+    content:""; position:absolute; left:-26px; top:5px; width:9px; height:9px;
+    border-radius:50%; background:var(--accent); border:2px solid var(--bg); box-shadow:0 0 0 1px var(--accent);
+  }
+  .t-item .t-date{ font-family:'JetBrains Mono', monospace; font-size:0.76rem; color:var(--muted); margin-bottom:4px; }
+  .t-item h3{ font-size:1.05rem; }
+  .t-item .t-org{ font-size:0.92rem; color:var(--accent); font-weight:600; margin-bottom:6px; }
+  .t-item p{ color:var(--muted); font-size:0.92rem; max-width:60ch; }
+
+  /* SKILLS */
+  .skills-cols{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .skill-group h3{ font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:14px; font-family:'JetBrains Mono', monospace; font-weight:400; }
+  .chip-list{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip-list span{ font-size:0.82rem; padding:6px 12px; border:1px solid var(--line); border-radius:100px; background:var(--card); }
+
+  /* PROJECTS */
+  .work-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .work-card{ background:var(--card); border:1px solid var(--line); border-radius:6px; overflow:hidden; transition:transform .2s ease, box-shadow .2s ease; }
+  .work-card:hover{ transform:translateY(-3px); box-shadow:0 12px 28px rgba(20,24,28,0.08); }
+  .work-card .card-top{ display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border-bottom:1px solid var(--line); background:#fbfaf7; }
+  .work-card .card-top .badge{ font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:var(--pass); background:#eef4ef; border:1px solid #d3e3d7; padding:3px 9px; border-radius:100px; }
+  .work-card .info{ padding:18px 20px 22px; }
+  .work-card h3{ font-size:1.08rem; margin-bottom:8px; }
+  .work-card p{ color:var(--muted); font-size:0.9rem; margin-bottom:12px; }
+  .work-card .stack{ display:flex; flex-wrap:wrap; gap:6px; }
+  .work-card .stack span{ font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:var(--muted); background:var(--bg); border:1px solid var(--line); padding:3px 8px; border-radius:4px; }
+
+  /* ACHIEVEMENTS */
+  .ach-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .ach-card{ background:var(--card); border:1px solid var(--line); border-radius:6px; padding:22px 24px; }
+  .ach-card .num{ font-family:'Fraunces', serif; font-size:1.8rem; color:var(--accent); }
+  .ach-card p{ color:var(--muted); font-size:0.92rem; margin-top:6px; }
+
+  /* CONTACT */
+  .contact-box{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; }
+  .contact-box h2{ font-size:clamp(1.7rem, 3.6vw, 2.6rem); max-width:18ch; }
+  .contact-links{ display:flex; flex-direction:column; gap:10px; align-items:flex-start; }
+  .contact-links a{ font-size:0.94rem; color:var(--muted); border-bottom:1px solid transparent; }
+  .contact-links a:hover{ color:var(--ink); border-color:var(--ink); }
+
+  footer{ padding:28px 0; border-top:1px solid var(--line); }
+  footer .wrap{ display:flex; justify-content:space-between; color:var(--muted); font-size:0.8rem; }
+
+  @media (max-width:760px){
+    .about-grid{ grid-template-columns:1fr; }
+    .work-grid{ grid-template-columns:1fr; }
+    .skills-cols{ grid-template-columns:1fr; }
+    .ach-grid{ grid-template-columns:1fr; }
+    .navlinks{ display:none; }
+    header.hero{ padding:80px 0 60px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Basmala Ahmed Ali</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="status-line">Open to opportunities</div>
+    <h1>Backend developer & QA engineer, building things that don't break.</h1>
+    <div class="role">Computer Science Student · Cairo University</div>
+    <p>I design, build, and test scalable applications — from Spring Boot and .NET backends to automated Selenium test frameworks. Currently finished my degree while working across backend development, software testing, and prompt engineering.</p>
+    <div class="cta">
+      <a href="#projects" class="btn primary">View projects</a>
+      <a href="#contact" class="btn ghost">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">// about</div>
+      <h2>A little about me</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a Graduate Computer Science and Artificial Intelligence student at Cairo University, ranked 11th in my department with a 3.83 GPA. I care about writing clean, scalable code and about testing it properly — I move comfortably between building features and breaking them on purpose to make sure they hold up.</p>
+        <p>Alongside my coursework, I've trained and worked across a mix of technical and people-facing roles: software development at the Ministry of Communications and IT, customer-facing technical support, AI model training at Scale AI, and teaching assistance at iSchool. I like environments where I'm learning something new every few weeks.</p>
+      </div>
+      <div class="info-card">
+        <h3>Quick facts</h3>
+        <div class="row"><span>Education</span><span>Cairo University, CS & AI</span></div>
+        <div class="row"><span>Graduation</span><span>Expected 2026</span></div>
+        <div class="row"><span>GPA</span><span>3.83 / 4.0</span></div>
+        <div class="row"><span>Location</span><span>Giza, Egypt</span></div>
+        <div class="row"><span>Focus</span><span>Backend · QA · AI</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">// experience</div>
+      <h2>Where I've worked and trained</h2>
+    </div>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-date">JUL 2026 (BATCHES 25 & 26)</div>
+        <h3>Teaching Assistant</h3>
+        <div class="t-org">iSchool</div>
+        <p>Supported instruction and student learning as an assistant across two consecutive course batches.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-date">1 MONTH</div>
+        <h3>AI Trainer</h3>
+        <div class="t-org">Scale AI</div>
+        <p>Trained and evaluated AI models, contributing to data quality and model performance as part of a remote AI training team.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-date">JUL 20 – AUG 20</div>
+        <h3>Technical Support, Customer Service</h3>
+        <div class="t-org">WE (Telecom Egypt)</div>
+        <p>Provided technical support and customer service, resolving customer issues and handling technical queries.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-date">JUL 2025 – AUG 2025</div>
+        <h3>Trainee</h3>
+        <div class="t-org">Ministry of Communications and Information Technology (MCIT)</div>
+        <p>Developed and tested applications to learn the software development lifecycle in a practical setting; gained foundational knowledge in business analysis and software testing methodologies.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-date">JAN 2025 – MAR 2025</div>
+        <h3>Volunteer Instructor, Problem Solving</h3>
+        <div class="t-org">IEEE Cairo University Student Branch</div>
+        <p>Designed and ran problem-solving workshops to build students' critical thinking skills, aligned with curriculum goals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">// skills</div>
+      <h2>Technologies I work with</h2>
+    </div>
+    <div class="skills-cols">
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="chip-list">
+          <span>C++</span><span>Java</span><span>C#</span><span>Python</span><span>JavaScript</span><span>SQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Frameworks</h3>
+        <div class="chip-list">
+          <span>Spring Boot</span><span>.NET</span><span>Django</span><span>Selenium WebDriver</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Tools</h3>
+        <div class="chip-list">
+          <span>Git & GitHub</span><span>Docker</span><span>Postman</span><span>Jenkins</span><span>Jira</span><span>Allure</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">// projects</div>
+      <h2>Selected work</h2>
+    </div>
+    <div class="work-grid">
+
+      <div class="work-card">
+        <div class="card-top">
+          <span>Graduation Project</span>
+          <span class="badge">✓ tested</span>
+        </div>
+        <div class="info">
+          <h3>Testily — AI-Driven API Testing Tool</h3>
+          <p>A web platform that automates RESTful API testing from user stories and acceptance criteria, with automated test generation, scheduling, and detailed execution reports for QA teams.</p>
+          <div class="stack"><span>React</span><span>.NET</span><span>PostgreSQL</span><span>Docker</span></div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="card-top">
+          <span>Backend System</span>
+          <span class="badge">✓ tested</span>
+        </div>
+        <div class="info">
+          <h3>Online Learning Platform</h3>
+          <p>A JWT-secured Spring Boot backend supporting course management, enrollment, class attendance, grading, progress tracking, and a notification system for students and instructors.</p>
+          <div class="stack"><span>Spring Boot</span><span>MySQL</span><span>JUnit</span><span>Mockito</span></div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="card-top">
+          <span>Web App</span>
+          <span class="badge">✓ shipped</span>
+        </div>
+        <div class="info">
+          <h3>Online Library Management System</h3>
+          <p>A Django library system with role-based access for admins and users, covering catalog management, borrowing workflows, category browsing, and personalized reading insights.</p>
+          <div class="stack"><span>Django</span><span>JavaScript</span><span>AJAX</span><span>SQLite</span></div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="card-top">
+          <span>QA Automation</span>
+          <span class="badge">✓ tested</span>
+        </div>
+        <div class="info">
+          <h3>Automated E-Commerce Testing Framework</h3>
+          <p>An end-to-end Selenium automation framework using data-driven testing from CSV files and Allure reporting, built with OOP and Page Object Model for maintainability.</p>
+          <div class="stack"><span>Java</span><span>Selenium</span><span>Allure</span><span>POM</span></div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="card-top">
+          <span>CI/CD</span>
+          <span class="badge">✓ tested</span>
+        </div>
+        <div class="info">
+          <h3>Python Calculator with Jenkins Pipeline</h3>
+          <p>A Python calculator app with a full Jenkins CI pipeline and unittest-based test suite to enforce code quality on every build.</p>
+          <div class="stack"><span>Python</span><span>unittest</span><span>Jenkins</span></div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="card-top">
+          <span>Java</span>
+          <span class="badge">✓ tested</span>
+        </div>
+        <div class="info">
+          <h3>Command Line Interpreter</h3>
+          <p>A Java application that simulates a Linux command line on Windows, with JUnit-based unit testing to ensure reliability.</p>
+          <div class="stack"><span>Java</span><span>JUnit</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="achievements">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">// achievements</div>
+      <h2>Recognition</h2>
+    </div>
+    <div class="ach-grid">
+      <div class="ach-card">
+        <div class="num">85th</div>
+        <p>Egyptian Collegiate Programming Contest (ECPC) 2024 — first participation.</p>
+      </div>
+      <div class="ach-card">
+        <div class="num">2nd</div>
+        <p>Itida Software Testing Day, 4th edition (2026) — first participation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>Let's build or test something together.</h2>
+      <div class="contact-links">
+        <a href="mailto:ibasmala435@gmail.com">ibasmala435@gmail.com</a>
+        <a href="tel:+201028862711">+20 102 886 2711</a>
+        <a href="https://linkedin.com/in/basmala-ibrahim-11712a24b/" target="_blank">LinkedIn</a>
+        <a href="https://github.com/basmala249" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Basmala Ahmed Ali</span>
+    <span>Giza, Egypt</span>
+  </div>
+</footer>
+
+</body>
+</html>
